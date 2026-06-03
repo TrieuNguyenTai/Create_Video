@@ -1,6 +1,7 @@
 import { readFile, writeFile, mkdir, copyFile } from "node:fs/promises";
 import { join, dirname, basename } from "node:path";
 import { fileURLToPath } from "node:url";
+import { spawn } from "node:child_process";
 import pLimit from "p-limit";
 import { ScriptSchema, type Script } from "./render/script-schema.js";
 import { loadConfig } from "./config.js";
@@ -232,8 +233,17 @@ export async function runPipeline(scriptPath: string): Promise<void> {
 
   // STEP 7
   log.step(7, TOTAL_STEPS, "Render with hyperframes");
+  const videoRawPath = join(outputDir, "video-raw.mp4");
   const videoPath = join(outputDir, "video.mp4");
-  await renderWithHyperframes({ compositionDir: outputDir, outputPath: videoPath });
+  await renderWithHyperframes({ compositionDir: outputDir, outputPath: videoRawPath });
+  
+  log.info("Muxing audio into video...");
+  await new Promise<void>((resolve, reject) => {
+    const args = ["-i", videoRawPath, "-i", voiceMp3, "-c", "copy", "-map", "0:v:0", "-map", "1:a:0", "-y", videoPath];
+    const proc = spawn("ffmpeg", args, { stdio: "ignore" });
+    proc.on("close", (code) => (code === 0 ? resolve() : reject(new Error(`FFmpeg failed: ${code}`))));
+    proc.on("error", reject);
+  });
 
   // STEP 8
   log.step(8, TOTAL_STEPS, "Done");
