@@ -1,0 +1,76 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "title": "Tuyển Việt Nam thắng Thái Lan 3-1 chung kết AFF Cup",
+    "createdAt": "2026-06-03",
+    "source": {
+      "type": "article",
+      "url": "https://bongda.vn/vietnam-thai-lan",
+      "domain": "bongda.vn",
+      "image": "https://example.com/football.jpg"
+    },
+    "channel": "Bóng đá 24h"
+  },
+  "voice": {
+    "provider": "lucylab",
+    "voiceId": "5a0b7c8d9e1f2a3b4c5d6e7f",
+    "speed": 1.0
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "voiceText": "Vỡ òa cảm xúc! Tuyển Việt Nam đánh bại Thái Lan 3-1 trong trận chung kết AFF Cup.",
+      "templateData": {
+        "template": "hook",
+        "headline": "VIỆT NAM VÔ ĐỊCH",
+        "subhead": "3-1 trước Thái Lan",
+        "bgSrc": "https://example.com/football-bg.jpg",
+        "kenBurns": "zoom-in"
+      }
+    },
+    {
+      "id": "body-1",
+      "type": "body",
+      "voiceText": "Tiến Linh lập cú đúp ở phút 25 và 68, Hoàng Đức ghi bàn ấn định tỷ số ở phút cuối.",
+      "templateData": {
+        "template": "stat-hero",
+        "value": "3-1",
+        "label": "Tỷ số chung cuộc",
+        "context": "Tiến Linh (2), Hoàng Đức (1)"
+      }
+    },
+    {
+      "id": "body-2",
+      "type": "body",
+      "voiceText": "Đây là lần thứ 3 tuyển Việt Nam giành chức vô địch AFF Cup sau các năm 2008 và 2018.",
+      "templateData": {
+        "template": "feature-list",
+        "title": "Thống kê",
+        "bullets": ["Lần thứ 3 vô địch", "Bất bại cả giải", "Giữ sạch lưới 4 trận"],
+        "icon": "trophy"
+      }
+    },
+    {
+      "id": "body-3",
+      "type": "body",
+      "voiceText": "Cả sân vận động Mỹ Đình như nổ tung với màn ăn mừng của các cầu thủ và người hâm mộ.",
+      "templateData": {
+        "template": "callout",
+        "statement": "Mừng chiến thắng lịch sử của bóng đá Việt Nam!",
+        "tag": "Vinh quang"
+      }
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "voiceText": "Chia sẻ niềm vui này cùng bạn bè và theo dõi Bóng đá 24h để cập nhật tin tức mới nhất.",
+      "templateData": {
+        "template": "outro",
+        "ctaTop": "Chia sẻ ngay",
+        "channelName": "Bóng đá 24h",
+        "source": "bongda.vn"
+      }
+    }
+  ]
+}
